@@ -1,10 +1,10 @@
 # Makeup Brands — Annuaire et API REST
 
-**🌐 Démonstration Vercel :** _en attente de déploiement — aucune URL de production vérifiée_.
+**🌐 Démonstration Vercel :** [https://makeup-brands-list-api-lina-a760.vercel.app](https://makeup-brands-list-api-lina-a760.vercel.app)
 
 **📂 Code source GitHub :** https://github.com/lina-techno/makeup-brands-list-api
 
-![Documentation](https://img.shields.io/badge/documentation-fran%C3%A7ais-26507c) ![Déploiement](https://img.shields.io/badge/Vercel-%C3%A0%20configurer-lightgrey)
+![Documentation](https://img.shields.io/badge/documentation-fran%C3%A7ais-26507c) ![Déploiement](https://img.shields.io/badge/Vercel-production-brightgreen)
 
 ---
 
