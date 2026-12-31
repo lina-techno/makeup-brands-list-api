@@ -1,55 +1,83 @@
-# Makeup Brands — annuaire et API REST
+# Makeup Brands — Annuaire et API REST
 
-**🌐 Déploiement Vercel :** _en attente d’une URL de production vérifiée_.
+**🌐 Démonstration Vercel :** _en attente de déploiement — aucune URL de production vérifiée_.
 
-**📂 GitHub :** https://github.com/lina-techno/makeup-brands-list-api
+**📂 Code source GitHub :** https://github.com/lina-techno/makeup-brands-list-api
 
-![Documentation française](https://img.shields.io/badge/Documentation-Fran%C3%A7ais-275f90) ![Stack](https://img.shields.io/badge/Stack-Web-444) ![Vercel](https://img.shields.io/badge/Vercel-%C3%A0%20configurer-lightgrey)
+![Documentation](https://img.shields.io/badge/documentation-fran%C3%A7ais-26507c) ![Déploiement](https://img.shields.io/badge/Vercel-%C3%A0%20configurer-lightgrey)
 
 ---
 
-## À propos du projet
+## Présentation
 
-Annuaire et API JSON des marques de maquillage, avec recherche par nom, catégories et pays, ainsi qu’une interface HTML rendue par Express.
+Annuaire interactif de marques de maquillage et de cosmétique. L’application inclut une page HTML rendue par Express et une API JSON pour rechercher, filtrer et consulter les fiches de marques.
 
 ## Fonctionnalités
 
-- Recherche et filtres par catégorie et pays
-- Routes REST `/api/brands`, `/api/brands-list`, `/api/brands/:id`
-- Page d’annuaire HTML générée côté serveur
-- Réponses JSON intégrables dans des clients externes
+- Annuaire avec recherche textuelle, filtre par catégorie et pays.
+- Route HTML de consultation et routes API REST JSON.
+- Export de la liste simplifiée des noms et sites web.
+- Échappement HTML des contenus affichés.
+- Tests automatisés de la structure des données.
+- Déploiement Serverless via le point d’entrée `api/index.js`.
 
 ## Stack technique
 
-Node.js 22 · Express 5 · JavaScript ES Modules · CORS · HTML SSR
+**Node.js 22 · Express 5 · JavaScript ES Modules · CORS · HTML/CSS SSR**
 
-## Architecture
+Le projet conserve une architecture légère et indépendante ; aucune migration de framework n’a été introduite inutilement.
 
-`server.js · api/index.js · data/brands.js · package.json · vercel.json`
+## Structure du projet
 
-## Démarrer localement
-
-```bash
-npm ci && npm run dev
+```text
+makeup-brands-api/
+├── api/index.js         # Entrée Vercel
+├── server.js            # Express, HTML SSR et routes REST
+├── data/brands.js       # Collection des marques
+├── tests/               # Tests natifs Node.js
+├── docs/ et changes/    # Documentation et historique
+├── package.json
+└── vercel.json
 ```
 
-L’API démarre sur le port 5000 par défaut.
-\n## Exemples de requêtes\n\n```bash\ncurl http://localhost:5000/api/brands-list\ncurl 'http://localhost:5000/api/brands?search=chanel'\ncurl http://localhost:5000/api/brands/1\n```\n
-## Déploiement Vercel
+## Installation locale
 
-1. Ajouter le **code source de l’archive** à la racine de ce dépôt.
-2. Installer l’intégration GitHub dans l’équipe Vercel **lina** ; sans cette liaison, Vercel refuse l’import automatique de ce dépôt.
-3. Importer le dépôt sur Vercel, avec la branche de production `main` et la racine `./`.
-4. Conserver le point d’entrée `api/index.js` et la configuration `vercel.json`.
-5. Valider les fonctionnalités et remplacer l’indication en tête de ce README par **l’URL Vercel réellement déployée**.
+```bash
+npm ci
+npm run dev
+# Vérifications
+npm test
+```
 
-## Qualité et sécurité
+Le serveur local utilise normalement le port 5000 ; il peut être personnalisé avec la variable `PORT`. L’environnement de déploiement est fourni par Vercel.
 
-- Versionner les sources, mais jamais les secrets ou les dépendances installées.
-- Utiliser les fichiers `.gitignore`, `.editorconfig` et les vérifications de syntaxe.
-- Conserver les licences et attributions des ressources tierces.
-- Les listes de marques et les URLs externes peuvent évoluer ; vérifier régulièrement les données.
+## Exemples d’API
 
-## Statut de livraison
+```bash
+curl 'http://localhost:5000/api/brands?search=chanel'
+curl http://localhost:5000/api/brands-list
+curl http://localhost:5000/api/brands/1
+```
 
-La documentation et la configuration Git sont préparées. **La copie intégrale des fichiers de l’archive et son déploiement ne sont pas encore confirmés sur ce dépôt.**
+## Déploiement sur Vercel
+
+1. Publier les fichiers à la racine du dépôt GitHub correspondant, sans les fichiers ignorés.
+2. Dans Vercel, installer **l’intégration GitHub** pour le compte ou l’organisation qui détient le dépôt. Cette intégration n’était pas encore installée dans l’équipe vérifiée.
+3. Importer le dépôt, sélectionner la branche `main` et conserver le répertoire racine `./`.
+4. Pour le projet Node.js/Express, utiliser le point d’entrée `api/index.js` et le fichier `vercel.json`.
+5. Déployer puis **remplacer la ligne « Démonstration Vercel » tout en haut** par l’URL de production réellement retournée par Vercel. Ne pas présenter une adresse théorique comme une application active.
+6. Vérifier la page d’accueil, les principaux parcours, les ressources statiques et les journaux de déploiement.
+
+Une fois la liaison GitHub ↔ Vercel établie, les changements poussés sur `main` peuvent déclencher automatiquement un nouveau déploiement.
+
+## Qualité et maintenance
+
+- Éditer la configuration locale dans des variables d’environnement non versionnées ; ne jamais publier de clés, jetons ni mots de passe.
+- `.gitignore` exclut les secrets, dépendances, caches et sorties de build, tout en conservant les sources et les ressources essentielles.
+- `.editorconfig` et `.gitattributes` harmonisent les fins de ligne et l’indentation.
+- Les vérifications JavaScript disponibles utilisent `node --check` ; les projets Node peuvent être testés avec `npm test`.
+- Les fichiers de licence et les crédits liés aux ressources tierces doivent être conservés.
+
+## Licence et contributions
+
+Consultez le fichier `LICENSE` lorsqu’il est présent. Les images, typographies, données historiques et bibliothèques externes peuvent disposer de droits distincts. Les contributions doivent préserver les fonctionnalités existantes et accompagner toute correction d’une vérification reproductible.
